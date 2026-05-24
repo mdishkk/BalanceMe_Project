@@ -1,0 +1,124 @@
+    <!DOCTYPE html>
+    <html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>BalanceMe</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body class="light-mode">
+    <div id="toast-container"></div>
+
+    <div id="page-landing" class="screen flex-col">
+        <h1 class="landing-title">BalanceMe</h1>
+        <p class="landing-text">Твій інтелектуальний простір для ментальної гармонії.</p>
+        <button id="btn-start" class="btn-primary-ui">Розпочати подорож</button>
+    </div>
+
+    <div id="page-auth" class="screen flex-col hidden">
+        <div class="auth-box">
+            <div class="auth-tabs-row">
+                <button class="auth-tab-btn active" data-auth="login">Вхід</button>
+                <button class="auth-tab-btn" data-auth="register">Реєстрація</button>
+            </div>
+            <div id="form-login" class="auth-form">
+                <h2 class="auth-heading">З поверненням!</h2>
+                <input type="text" id="login-name" placeholder="Ім'я">
+                <input type="password" id="login-pass" placeholder="Пароль">
+                <button id="btn-do-login" class="btn-full-ui">Увійти</button>
+            </div>
+            <div id="form-register" class="auth-form hidden">
+                <h2 class="auth-heading">Створити профіль</h2>
+                <input type="text" id="reg-name" placeholder="Твоє ім'я">
+                <input type="email" id="reg-email" placeholder="Електронна пошта">
+                <input type="password" id="reg-pass" placeholder="Пароль">
+                <button id="btn-do-register" class="btn-full-ui">Зареєструватися</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-app" class="app-wrap hidden">
+        <header class="top-bar">
+            <div class="logo-text-ui">BalanceMe</div>
+            <nav class="center-nav">
+                <button class="nav-link" data-tab="about-view">Про нас</button>
+                <button class="nav-link active" data-tab="diary-view">Щоденник</button>
+                <button class="nav-link" data-tab="notes-view">Мої нотатки</button>
+                <button class="nav-link" data-tab="stats-view">Статистика</button>
+                <button class="nav-link" data-tab="settings-view">Налаштування</button>
+            </nav>
+            <div class="right-nav">
+                <button id="btn-logout" class="nav-link logout-btn-ui">Вийти 🚪</button>
+            </div>
+        </header>
+
+        <main class="content-view">
+            <section id="about-view" class="tab-pane hidden">
+                <div class="centered-box">
+                    <h2 class="page-title">Про проєкт</h2>
+                    <p id="about-text" class="readable-p"></p>
+                </div>
+            </section>
+
+            <section id="diary-view" class="tab-pane">
+                <div class="centered-box">
+                    <h2 id="greeting-ui" class="page-title">Вітаємо! ✨</h2>
+                    <p class="page-sub">Як ти почуваєшся зараз?</p>
+                    <input type="date" id="mood-date" class="ui-date-picker">
+                    <div id="mood-grid-container" class="mood-grid-compact"></div>
+                    <textarea id="mood-note" class="ui-textarea-compact" placeholder="Додай нотатку про свій стан..."></textarea>
+                    <button id="btn-save" class="btn-primary-ui full-w">Зафіксувати стан</button>
+                    <div id="advice-box" class="hidden advice-bubble-ui">
+                        <p id="advice-txt"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="notes-view" class="tab-pane hidden">
+                <div class="centered-box">
+                    <h2 class="page-title">Історія моїх думок</h2>
+                    <p class="page-sub">Тут зберігаються твої записи та емоції</p>
+
+                    <div id="notes-list-container" class="notes-grid"></div>
+                </div>
+            </section>
+
+            <section id="stats-view" class="tab-pane hidden">
+                <div class="centered-box wide-box">
+                    <h2 class="page-title">Твоя аналітика</h2>
+                    <p id="stat-report" class="stat-info"></p>
+                    <div class="chart-box-ui"><canvas id="balanceChart"></canvas></div>
+                </div>
+            </section>
+
+            <section id="settings-view" class="tab-pane hidden">
+                <div class="centered-box">
+                    <h2 class="page-title">Налаштування</h2>
+                    <div class="settings-group">
+                        <h3>Персоналізація</h3>
+
+                        <div class="setting-item">
+                            <span>Нічний режим🌙</span>
+                            <input type="checkbox" id="dark-mode-toggle">
+                        </div>
+
+                        <div class="setting-item">
+                            <span>Нагадування "Запиши стан"</span>
+                            <input type="checkbox" id="reminders-toggle">
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>Власні категорії настрою</h3>
+                        <div class="custom-mood-form">
+                            <input type="text" id="new-mood-label" placeholder="Назва">
+                            <input type="text" id="new-mood-emoji" placeholder="😴">
+                            <button id="btn-add-mood" class="btn-primary-ui">Додати</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+    </body>
+    </html>
